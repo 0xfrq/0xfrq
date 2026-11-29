@@ -1,23 +1,9 @@
 {
   "source": "github",
   "username": "0xfrq",
-  "generatedAt": "2026-11-28T19:44:16.719Z",
-  "totalContributions": 1012,
+  "generatedAt": "2026-11-29T06:31:29.331Z",
+  "totalContributions": 1015,
   "weeks": [
-    {
-      "days": [
-        {
-          "date": "2025-11-28",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-11-29",
-          "count": 1,
-          "level": 1
-        }
-      ]
-    },
     {
       "days": [
         {
@@ -2043,6 +2029,15 @@
           "date": "2026-11-28",
           "count": 15,
           "level": 2
+        }
+      ]
+    },
+    {
+      "days": [
+        {
+          "date": "2026-11-29",
+          "count": 3,
+          "level": 1
         }
       ]
     }
