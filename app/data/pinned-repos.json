@@ -42,7 +42,7 @@
     "name": "gitauto",
     "description": "Automate git add, git commit, and git push with GitAuto for a faster, hassle-free Git workflow.",
     "href": "https://github.com/0xfrq/gitauto",
-    "stars": 13,
+    "stars": 12,
     "forks": 0,
     "language": {
       "name": "C",
