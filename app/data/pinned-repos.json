@@ -13,6 +13,19 @@
     "lastCommit": "2026-12-20T15:43:34Z"
   },
   {
+    "name": "vynl",
+    "description": null,
+    "href": "https://github.com/0xfrq/vynl",
+    "stars": 0,
+    "forks": 0,
+    "language": {
+      "name": "Rust",
+      "color": "#dea584"
+    },
+    "topics": [],
+    "lastCommit": "2026-12-22T13:41:21Z"
+  },
+  {
     "name": "OaSis",
     "description": "simple os, built from scratch.",
     "href": "https://github.com/0xfrq/OaSis",
