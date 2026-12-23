@@ -16,14 +16,14 @@
     "name": "vynl",
     "description": null,
     "href": "https://github.com/0xfrq/vynl",
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "language": {
       "name": "Kotlin",
       "color": "#A97BFF"
     },
     "topics": [],
-    "lastCommit": "2026-12-22T16:26:13Z"
+    "lastCommit": "2026-12-23T11:26:15Z"
   },
   {
     "name": "OaSis",
