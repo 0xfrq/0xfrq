@@ -1,16 +1,11 @@
 {
   "source": "github",
   "username": "0xfrq",
-  "generatedAt": "2026-12-28T15:56:01.013Z",
+  "generatedAt": "2026-12-29T01:36:39.025Z",
   "totalContributions": 1130,
   "weeks": [
     {
       "days": [
-        {
-          "date": "2025-12-28",
-          "count": 0,
-          "level": 0
-        },
         {
           "date": "2025-12-29",
           "count": 0,
@@ -2043,6 +2038,11 @@
           "date": "2026-12-28",
           "count": 2,
           "level": 1
+        },
+        {
+          "date": "2026-12-29",
+          "count": 0,
+          "level": 0
         }
       ]
     }
