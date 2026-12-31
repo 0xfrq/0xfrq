@@ -11,9 +11,9 @@ export const projects = [
     slug: "portfolio",
     name: "0xfrq",
     summary: "My portfolio website.",
-    description: "My portfolio brings my software projects, writing, and reading list together. The shape on the home page is a tesseract, a four-dimensional cube. Move the pointer to change the viewing angle or click to freeze it. The browser draws all 16 vertices directly on a canvas.",
+    description: "My portfolio brings my software projects, writing, and reading list together. On the home page, a line traces the two wings of a Lorenz attractor. Drag to turn it or tap twice near the same spot and watch how quickly the two paths drift apart. The browser calculates each path as it draws.",
     href: "https://github.com/0xfrq/0xfrq",
-    alt: "Fariq’s portfolio with a rotating tesseract",
+    alt: "The blue and pink wings of a Lorenz attractor on Fariq’s home page",
   },
   {
     slug: "vynl",

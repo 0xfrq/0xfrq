@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import SiteNav from "./components/SiteNav";
+import CursorTrail from "./components/CursorTrail";
 import "./globals.css";
 
 const inter = localFont({
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteNav />
         {children}
+        <CursorTrail />
       </body>
     </html>
   );

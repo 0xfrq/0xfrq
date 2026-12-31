@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import styles from "./SiteNav.module.css";
 
 const links = [
@@ -18,15 +18,11 @@ export default function SiteNav() {
   const home = path === "/";
   const archive = ["/blog", "/projects", "/bookshelf"].includes(path);
 
-  useEffect(() => {
-    panel.current?.close();
-  }, [path]);
-
   if (path.startsWith("/works/")) return null;
 
   const name = (
     <Link href="/" prefetch={false} className={styles.brand} aria-label="Fariq home"
-      onNavigate={() => panel.current?.close()}>
+      onNavigate={() => { if (home) panel.current?.close(); }}>
       <span>© </span>Fariq
     </Link>
   );
@@ -40,7 +36,8 @@ export default function SiteNav() {
           <span>{home ? "Click here to explore" : "Menu"}</span>
         </button>
       </header>
-      <dialog ref={panel} id="navigation" className={styles.panel} aria-label="Site navigation">
+      {/* Keep the menu over the old page until the new route commits. */}
+      <dialog key={path} ref={panel} id="navigation" className={styles.panel} aria-label="Site navigation">
         <div className={styles.frame}>
           {name}
           <button autoFocus className="roll" onClick={() => panel.current?.close()}>
@@ -51,7 +48,7 @@ export default function SiteNav() {
           {links.map(([url, label]) => (
             <Link key={url} href={url} prefetch={false}
               aria-current={path === url ? "page" : undefined}
-              onNavigate={() => panel.current?.close()}>
+              onNavigate={() => { if (path === url) panel.current?.close(); }}>
               <span>{label}</span>
             </Link>
           ))}

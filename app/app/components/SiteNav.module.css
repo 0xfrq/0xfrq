@@ -42,14 +42,10 @@
   max-height: none;
   background: #fff;
   color: #000;
-  transition: clip-path .52s var(--ease), display .52s allow-discrete, overlay .52s allow-discrete;
-  clip-path: inset(0 0 100%);
 }
 .panel::backdrop { background: transparent; }
-.panel[open] { clip-path: inset(0); }
-@starting-style {
-  .panel[open] { clip-path: inset(100% 0 0); }
-}
+.panel[open] { animation: open .52s var(--ease); }
+@keyframes open { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 .menu {
   width: fit-content;
   min-height: 100%;
@@ -80,7 +76,7 @@
   .frame { top: 12px; translate: none; }
   .frame[data-home="true"] {
     top: 12.5dvh;
-    bottom: 12.5dvh;
+    bottom: max(12.5dvh, 74px);
     flex-direction: column;
     text-align: center;
   }
@@ -88,5 +84,5 @@
   .frame[data-home="true"] button { translate: 0 50%; }
 }
 @media (max-width: 760px) and (orientation: landscape) {
-  .frame[data-home="true"] { top: 10dvh; bottom: 10dvh; }
+  .frame[data-home="true"] { top: 10dvh; bottom: 72px; }
 }

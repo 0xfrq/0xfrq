@@ -1,0 +1,98 @@
+.game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #070912;
+  color: white;
+  border: 0;
+  padding: 0 4vw;
+  overscroll-behavior: contain;
+}
+.game::backdrop { background: #070912; }
+.match {
+  width: min(100%, 54rem, 120dvh);
+  height: min(100%, 52rem);
+  margin: auto;
+  position: relative;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  padding: min(2dvh, 1rem) 0 max(2dvh, env(safe-area-inset-bottom));
+}
+.header, .stats, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.game .header h2 {
+  font-weight: 500;
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  margin: 0;
+  letter-spacing: -.04em;
+}
+.game button { min-width: 44px; min-height: 44px; }
+.header > div { display: flex; gap: 1rem; align-items: baseline; }
+.header p { font-size: .875rem; color: #abb0ca; }
+.game button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.stats {
+  font-size: .875rem;
+  color: #abb0ca;
+  padding: 1.5rem 0 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.stats b { font-weight: 500; color: white; margin-left: .35rem; }
+.stats span:nth-child(2) b { color: #70eaff; }
+.field {
+  position: relative;
+  background: #10152a;
+  overflow: hidden;
+}
+.field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.message {
+  position: absolute;
+  inset: 0;
+  background: #070912cc;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  gap: .75rem;
+}
+.message strong { font-size: clamp(1.8rem, 6vw, 3.5rem); font-weight: 500; letter-spacing: -.04em; }
+.footer { padding: 1.25rem 0; }
+.footer p { max-width: 29rem; font-size: .875rem; color: #c4c9df; line-height: 1.45; }
+.action {
+  padding: 0 1.25rem;
+  background: #70eaff;
+  color: #080917;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.action:focus-visible { outline-color: white; }
+@media (max-width: 550px) {
+  .header > div { display: block; }
+  .header p { margin-top: .2rem; font-size: .8125rem; }
+  .stats { padding: 1rem 0; font-size: .8125rem; }
+  .stats b { display: block; margin: .25rem 0 0; }
+  .footer { flex-direction: column-reverse; align-items: stretch; padding: 1rem 0 .5rem; }
+  .footer p { font-size: .8125rem; }
+}
+@media (max-height: 520px) {
+  .match { padding: 0; width: min(100%, 144dvh); }
+  .game .header h2 { font-size: 1.125rem; }
+  .header p { font-size: .75rem; }
+  .stats { padding: 0 0 .4rem; font-size: .75rem; }
+  .stats b { display: inline; margin: 0; }
+  .footer { flex-direction: row; align-items: center; padding: .25rem 0; }
+  .footer p { font-size: .75rem; line-height: 1.15; }
+}

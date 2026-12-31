@@ -17,7 +17,7 @@ export default function Projects() {
         </a>
       </header>
       {repos.length ? <Gallery repos={repos} /> : <p>No repositories pinned yet.</p>}
-      <section className={styles.activity}>
+      <section id="activity" className={styles.activity}>
         <h2>GitHub activity</h2>
         <ContributionGraph />
       </section>

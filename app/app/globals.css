@@ -11,11 +11,6 @@
   --color-accent: #143886;
   --color-spine-shade: #0002;
   --color-spine-light: #fff2;
-  --color-graph-0: #ededed;
-  --color-graph-1: #bdbdbd;
-  --color-graph-2: #888;
-  --color-graph-3: #555;
-  --color-graph-4: #111;
   --font-mono: inherit;
   --tracking-display: -.02em;
   --tracking-tight: -.02em;
@@ -53,8 +48,18 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 html:has(dialog[open]) { overflow: hidden; }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html, dialog {
+    cursor: url("/cursor/arrow.svg") 3 3, default;
+    --link-cursor: url("/cursor/link.svg") 4 4, pointer;
+    --orbit-cursor: url("/cursor/orbit.svg") 16 16, grab;
+    --drag-cursor: url("/cursor/drag.svg") 16 16, grabbing;
+  }
+  :where(p, h1, h2, h3, pre, code, blockquote) { cursor: text; }
+  :is(a, button) :where(p, h1, h2, h3, pre, code) { cursor: inherit; }
+}
 button, a {
-  cursor: pointer;
+  cursor: var(--link-cursor, pointer);
   background: none;
   border: none;
   font: inherit;

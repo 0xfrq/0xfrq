@@ -1,0 +1,9 @@
+.trail {
+  position: fixed;
+  top: -12px;
+  left: 0;
+  z-index: 100;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  visibility: hidden;
+}
