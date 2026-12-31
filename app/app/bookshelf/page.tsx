@@ -23,15 +23,15 @@ export default function BookshelfPage() {
   return (
     <main className={styles.main}>
       <div className={`shell ${styles.header}`}>
-        <Link href="/" className={styles.back}>
-          <span aria-hidden="true">←</span> Back
+        <Link href="/about" className={styles.back}>
+          <span aria-hidden="true">←</span> About
         </Link>
         <h1 id="bookshelf-heading">
           On my <span className={styles.accentWord}>Bookshelf</span>
           <span className={styles.period}>.</span>
         </h1>
         <p className={styles.subtitle}>
-          This is a personal collection of books I have read — and some I am still reading.
+          Books I’ve read and a few I’m still reading.
         </p>
       </div>
 
@@ -49,7 +49,7 @@ export default function BookshelfPage() {
                   "--spine-h": `${Math.round(bookHeight(book) * 0.8)}px`,
                 } as CSSProperties
               }
-              title={`${book.title} — ${book.author} (${book.pages}pp, ${book.format})`}
+              title={`${book.title} by ${book.author} (${book.pages}pp, ${book.format})`}
             >
               <span className={styles.bookTitle}>{book.title}</span>
               <span className={styles.bookAuthor}>{book.author}</span>
@@ -71,7 +71,7 @@ export default function BookshelfPage() {
                 "--spine-h": `${Math.round(bookHeight(book) * 0.12)}px`,
               } as CSSProperties
             }
-            title={`${book.title} — ${book.author}`}
+            title={`${book.title} by ${book.author}`}
           >
             <span className={styles.mobileTitle}>{book.title}</span>
             <span className={styles.mobileAuthor}>{book.author}</span>

@@ -14,16 +14,17 @@ type Post = {
 
 const PER_PAGE = 10;
 
-async function getPosts(): Promise<Post[]> {
+async function getPosts(): Promise<Post[] | null> {
   try {
     const res = await fetch("https://blog.fariqdoing.tech/api/posts/", {
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) throw new Error(`API responded with ${res.status}`);
-    return await res.json();
-  } catch (error) {
-    console.error("Failed to fetch blog posts:", error);
-    return [];
+    const posts = await res.json();
+    return Array.isArray(posts) ? posts : null;
+  } catch {
+    return null;
   }
 }
 
@@ -40,7 +41,8 @@ export default async function Blog({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  const allPosts = await getPosts();
+  const result = await getPosts();
+  const allPosts = result ?? [];
   const params = await searchParams;
   const currentPage = Math.max(1, Number(params?.page) || 1);
   const totalPages = Math.ceil(allPosts.length / PER_PAGE);
@@ -50,17 +52,19 @@ export default async function Blog({
     <main className={list.main}>
       <div className={`shell ${list.layout}`}>
         <header className={list.header}>
-          <Link href="/" className={list.back}>
-            <span aria-hidden="true">←</span> home
+          <Link href="/about" className={list.back}>
+            <span aria-hidden="true">←</span> About
           </Link>
-          <p className={list.kicker}>Notes from the workbench</p>
           <h1>Writing<span className={list.period}>.</span></h1>
-          <p className={list.intro}>Notes on building, learning, and the questions that stay interesting.</p>
         </header>
 
         <div className={list.content}>
           <section className={list.list} aria-label="Blog posts">
-            {posts.length === 0 && <p className={list.empty}>No posts yet.</p>}
+            {result === null ? (
+              <p className={list.empty} role="status">
+                Couldn’t load posts. <a href="https://blog.fariqdoing.tech/"><u>Open the blog</u></a>
+              </p>
+            ) : posts.length === 0 && <p className={list.empty}>No posts yet.</p>}
             {posts.map((p, index) => (
               <a
                 key={p.slug}

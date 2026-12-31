@@ -10,6 +10,9 @@
 }
 
 .step {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: var(--space-3xs) var(--space-2xs);
   margin-inline: calc(var(--space-2xs) * -1);
   border-radius: var(--radius-sm);
@@ -24,7 +27,6 @@ a.step:hover {
 
 .step[aria-disabled="true"] {
   color: var(--color-ink-3);
-  opacity: 0.5;
 }
 
 .count {

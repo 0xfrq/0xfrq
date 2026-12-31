@@ -1,5 +1,3 @@
-/* Hallmark · bookshelf · full-bleed wall of spines on one ruled plank · design-system: tokens.css · designed-as-app */
-
 .main {
   padding-top: clamp(3rem, 7vw, 6rem);
 }
@@ -12,6 +10,7 @@
 }
 
 .back {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
@@ -46,7 +45,7 @@
 
 .accentWord,
 .period {
-  color: var(--color-accent);
+  color: inherit;
 }
 
 .subtitle {
@@ -123,7 +122,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   line-height: 1;
-  opacity: 0.7;
 }
 
 /* ── Mobile: spines become a stacked list ── */
@@ -156,12 +154,10 @@
 .mobileAuthor {
   flex-shrink: 0;
   max-width: 45%;
-  overflow: hidden;
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  opacity: 0.7;
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 600px) {

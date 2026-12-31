@@ -1,19 +1,96 @@
-/* Layout lives in components/Listing.module.css; only project-specific meta here. */
-
-.lang {
-  display: inline-flex;
+.archive {
+  width: min(90%, 75rem);
+  margin: clamp(1rem, 3vw, 3rem) auto 5rem;
+}
+.heading, .row, .controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: var(--space-2xs);
+  gap: 0 1rem;
 }
-
-/* Colour comes from GitHub's language data. */
-.langDot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--color-spine-shade);
+.heading {
+  align-items: baseline;
+  margin: 1rem 0 clamp(2rem, 4vw, 4rem);
 }
-
-.commit {
-  color: var(--color-ink-3);
+.heading a, .row > span, .meta { color: #595959; --ink: #595959; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 3vw, 3rem);
+}
+.project { overflow-wrap: anywhere; }
+.archive h2 { font-size: 1.5rem; font-weight: 500; letter-spacing: -.025em; }
+.row { margin-top: .65rem; }
+.project p, .viewer p { line-height: 1.45; }
+.preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  cursor: zoom-in;
+}
+.picture {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #f0f0ee;
+  overflow: hidden;
+}
+.picture img {
+  object-fit: contain;
+  transition: transform .5s var(--ease);
+}
+.preview:is(:hover, :focus-visible) img { transform: scale(1.04); }
+.picture[data-project="afk"] { background: #deebae; }
+.picture[data-project="afk"] img { padding: 0 7%; }
+.picture[data-project="vynl"] { background: #e4e0df; }
+.picture[data-project="vynl"] img { padding-block: 1.3rem; }
+.picture[data-project="oasis"] { background: black; }
+.picture[data-project="oasis"] img { padding: 6% 5% 0; }
+.picture[data-project="assetivo"] { background: #f7f6f2; }
+.picture[data-project="spo-taskbar"] { background: black; }
+.picture[data-project="spo-taskbar"] img { padding-inline: 14%; }
+.picture[data-project="gitauto"] { background: #101316; }
+.picture[data-project="gitauto"] img { padding-block: 4%; }
+.viewer {
+  inset: 0;
+  margin: auto;
+  border: none;
+  color: #000;
+  background: white;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 1rem var(--inset) 2rem;
+}
+.viewer[open] { animation: open .35s var(--ease); }
+@keyframes open { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+.viewer figure, .controls { max-width: 90rem; margin-inline: auto; }
+.controls { margin-bottom: 1rem; }
+.controls button { min-width: 44px; }
+.controls button:first-child { margin-right: auto; }
+.viewer figure {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(15rem, 23%);
+  align-items: end;
+  gap: 3vw;
+}
+.viewer .picture { height: max(20rem, calc(100dvh - 7rem)); }
+.viewer .picture img { padding: 2%; }
+.viewer .picture[data-project="afk"] img,
+.viewer .picture[data-project="spo-taskbar"] img { padding-inline: 6%; }
+.meta { margin-top: 1rem; font-size: .875rem; }
+.activity { margin-top: clamp(4rem, 8vw, 8rem); }
+.activity h2 { margin-bottom: 1rem; }
+@media (max-width: 800px) {
+  .viewer figure { grid-template-columns: 100%; align-content: center; }
+  .viewer .picture { height: min(63dvh, 90vw); }
+  .viewer .picture[data-project="vynl"] { height: 63dvh; }
+}
+@media (max-width: 660px) {
+  .grid { grid-template-columns: 100%; }
+  .heading { flex-direction: column; }
+  .controls { gap: .6rem; }
 }

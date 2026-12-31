@@ -1,0 +1,8 @@
+.bio { width: 28rem; }
+.bio h1 { margin-bottom: 40px; }
+.bio p + p { margin-top: 20px; }
+.links { display: flex; gap: 1.5rem; justify-content: center; margin-top: 12px; }
+.links a { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 500px) {
+  .bio h1 { font-size: 11.75vw; }
+}

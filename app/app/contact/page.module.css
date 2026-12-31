@@ -1,0 +1,26 @@
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.contact h1 { margin-bottom: 28px; }
+.email { position: relative; }
+.email > span {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + .75rem);
+  translate: 0 -50%;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .contact > a { min-height: 32px; }
+  .email button { min-height: 32px; }
+}
+@media (max-width: 920px) {
+  .email > span {
+    left: 50%;
+    top: 0;
+    translate: -50% -80%;
+    font-size: .875rem;
+  }
+}

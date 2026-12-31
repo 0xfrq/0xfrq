@@ -2,43 +2,61 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import ThemeToggle from "./ThemeToggle";
+import { useEffect, useRef } from "react";
 import styles from "./SiteNav.module.css";
 
 const links = [
-  { href: "/projects", label: "projects" },
-  { href: "/blog", label: "blog" },
+  ["/", "Home"],
+  ["/works", "Works"],
+  ["/about", "About"],
+  ["/contact", "Contact"],
 ];
 
 export default function SiteNav() {
-  const pathname = usePathname();
+  const path = usePathname();
+  const panel = useRef<HTMLDialogElement>(null);
+  const home = path === "/";
+  const archive = ["/blog", "/projects", "/bookshelf"].includes(path);
+
+  useEffect(() => {
+    panel.current?.close();
+  }, [path]);
+
+  if (path.startsWith("/works/")) return null;
+
+  const name = (
+    <Link href="/" prefetch={false} className={styles.brand} aria-label="Fariq home"
+      onNavigate={() => panel.current?.close()}>
+      <span>© </span>Fariq
+    </Link>
+  );
 
   return (
-    <header className={styles.bar}>
-      <div className={`shell ${styles.inner}`}>
-        <Link href="/" className={styles.wordmark} aria-label="Fariq home">
-          F
-        </Link>
-        <div className={styles.end}>
-          <nav className={styles.links} aria-label="Primary">
-            {links.map(({ href, label }) => {
-              const isCurrent = pathname === href || pathname.startsWith(`${href}/`);
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  className={styles.link}
-                  aria-current={isCurrent ? "page" : undefined}
-                >
-                  {label}
-                </Link>
-              );
-            })}
-          </nav>
-          <span className={styles.divider} aria-hidden="true" />
-          <ThemeToggle />
+    <>
+      <header className={styles.frame} data-home={home} data-archive={archive}>
+        {home ? <h1>Fariq · Independent Developer</h1> : name}
+        <button className="roll" aria-haspopup="dialog" aria-controls="navigation"
+          onClick={() => panel.current?.showModal()}>
+          <span>{home ? "Click here to explore" : "Menu"}</span>
+        </button>
+      </header>
+      <dialog ref={panel} id="navigation" className={styles.panel} aria-label="Site navigation">
+        <div className={styles.frame}>
+          {name}
+          <button autoFocus className="roll" onClick={() => panel.current?.close()}>
+            <span>Close</span>
+          </button>
         </div>
-      </div>
-    </header>
+        <nav className={styles.menu}>
+          {links.map(([url, label]) => (
+            <Link key={url} href={url} prefetch={false}
+              aria-current={path === url ? "page" : undefined}
+              onNavigate={() => panel.current?.close()}>
+              <span>{label}</span>
+            </Link>
+          ))}
+        </nav>
+      </dialog>
+    </>
   );
 }
